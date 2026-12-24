@@ -10,7 +10,7 @@ int main()
 {
     point3D scale;
 
-    scale.fill(0.3f);
+    scale.fill(0.37f);
 
     point3D scale2;
 
@@ -20,7 +20,7 @@ int main()
 
     translation[0] = 1;
     translation[1] = 1.5;
-    translation[2] = 0;
+    translation[2] = -1.5;
 
     point3D translation2;
 
@@ -32,7 +32,7 @@ int main()
 
     translation3[0] = -1;
     translation3[1] = 1.5;
-    translation3[2] = 0;
+    translation3[2] = 1.5;
 
     point3D scale1;
     scale1[0] = 6;
@@ -65,9 +65,9 @@ int main()
     forward[1] = 0;
     forward[2] = 1;
 
-    position[0] = 0.0f; //x
-    position[1] = 6.5f; //y
-    position[2] = -5.5f; //z
+    position[0] = 2.0f; //x
+    position[1] = 4.5f; //y
+    position[2] = -6.0f; //z
 
     lookAt.fill(0.0f);
 
@@ -99,9 +99,9 @@ int main()
 
     Plane plane(translation1,scale1,rotation1,&camera,&depthBuffer,&colorBuffer,Color(100,100,100,255));
 
-    // bool positive = true;
-    // auto circleCoordinate = [&positive] (const float& y,const float& radius)
-    // { return (positive) ? sqrt((radius*radius)-(y*y)) : -sqrt((radius*radius)-(y*y)); };
+    bool positive = true;
+    auto circleCoordinate = [&positive] (const float& y,const float& radius) -> double
+    { return (positive) ? sqrt((radius*radius)-(y*y)) : -sqrt((radius*radius)-(y*y)); };
 
     SDL_Init(SDL_INIT_VIDEO);
 
@@ -134,13 +134,13 @@ int main()
         if(rotation[2] == 360) rotation[2] = 0;
         else rotation[2] += 5.0f;
 
-        // if(positive && position[2] >= 8.0f ) positive = false;
-        // else if(!positive && position[2] <= -8.0f) positive = true;
+        if(positive && position[2] >= 8.0f ) positive = false;
+        else if(!positive && position[2] <= -8.0f) positive = true;
 
-        // if(positive) position[2] += 0.5f;
-        // else position[2] -= 0.5f;
+        if(positive) position[2] += 0.1f;
+        else position[2] -= 0.1f;
 
-        // position[0] = circleCoordinate(position[2],8);
+        position[0] = circleCoordinate(position[2],8);
 
 
         camera.update(position,up,lookAt,1536.0f,864.0f);
